@@ -47,25 +47,41 @@
       <span class="pill pat">🩺 Patients</span>
       <h2>Patients</h2>
       <div class="who">À afficher en salle d'attente et à remettre après le rendez-vous.</div>
-      <div class="qr"><img src="qr-patient.png" alt="QR enquête patients"></div>
-      <div class="url">…/patients</div>
+      <div class="qr" id="qr-pat"></div>
+      <div class="url">…/patients/</div>
     </div>
     <div class="card">
       <span class="pill pro">👩‍⚕️ Médecins</span>
       <h2>Médecins</h2>
       <div class="who">Professionnels de santé du centre — ressenti sur le parcours et l'organisation.</div>
-      <div class="qr"><img src="qr-medecin.png" alt="QR enquête médecins"></div>
-      <div class="url">…/medecins</div>
+      <div class="qr" id="qr-med"></div>
+      <div class="url">…/medecins/</div>
     </div>
     <div class="card">
       <span class="pill ass">🗂️ Assistants</span>
       <h2>Assistants / Secrétariat</h2>
       <div class="who">Équipes d'accueil et d'assistance — ressenti sur les workflows.</div>
-      <div class="qr"><img src="qr-assistant.png" alt="QR enquête assistants"></div>
-      <div class="url">…/assistants</div>
+      <div class="qr" id="qr-ass"></div>
+      <div class="url">…/assistants/</div>
     </div>
   </div>
-  <div class="foot">Les réponses alimentent le tableau de bord interne (NPS, satisfaction, temps d'attente, information, communication des résultats, accompagnement).<br>maison-abeille-enquetes.vercel.app</div>
+  <div class="foot">Les réponses alimentent le tableau de bord interne (NPS, satisfaction, temps d'attente, information, communication des résultats, accompagnement).<br>docteurassouline-prog.github.io/maison-abeille-enquetes</div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  // QR générés dynamiquement → pointent toujours vers le site live (GitHub Pages).
+  var BASE = "https://docteurassouline-prog.github.io/maison-abeille-enquetes/";
+  function makeQR(id, path){
+    new QRCode(document.getElementById(id), {
+      text: BASE + path + "?src=qr",
+      width: 154, height: 154,
+      colorDark: "#0B1A33", colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+  makeQR("qr-pat", "patients/");
+  makeQR("qr-med", "medecins/");
+  makeQR("qr-ass", "assistants/");
+</script>
 </body>
 </html>
