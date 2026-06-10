@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maison Abeille — QR codes enquêtes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#FAF7F1;--clinic900:#0B1A33;--clinic800:#142745;--clinic100:#E1E9F2;--gold:#B0883E;--teal:#3D9696;--terra:#C25E37;--ink:#1A1410;--ink500:#6B5C52;--line:#E2D4B6;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9e5dd;font-family:'Inter',system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{max-width:800px;margin:0 auto;padding:24px}
+  .head{text-align:center;margin:10px 0 22px}
+  .head .name{font-family:'Inter Tight';font-weight:800;font-size:1.4rem;color:var(--clinic900)}
+  .head .name small{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:4px}
+  .head h1{font-family:'Inter Tight';font-size:1.5rem;margin:14px 0 4px}
+  .head p{color:var(--ink500);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+  .pat{background:#CDE5E5;color:#236060}.pro{background:#E1E9F2;color:#1F3559}.ass{background:#F5DACE;color:#83391F}
+  .card h2{font-family:'Inter Tight';font-size:1.15rem;margin:0 0 4px}
+  .card .who{color:var(--ink500);font-size:.82rem;min-height:34px;margin-bottom:14px}
+  .qr{width:170px;height:170px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+  .qr img{width:100%;height:100%;display:block}
+  .card .url{font-size:.62rem;color:var(--ink500);margin-top:12px;word-break:break-all;line-height:1.4}
+  .foot{text-align:center;color:var(--ink500);font-size:.78rem;margin-top:24px;line-height:1.6}
+  .toolbar{position:fixed;top:10px;right:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  .toolbar button{font:inherit;background:var(--clinic800);color:#fff;border:none;border-radius:7px;padding:6px 12px;cursor:pointer}
+  @page{size:A4;margin:12mm}
+  @media print{body{background:#fff}.toolbar{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Imprimer / PDF</button></div>
+<div class="sheet">
+  <div class="head">
+    <div class="name">🐝 Maison Abeille<small>Dermatologie · Paris 16</small></div>
+    <h1>Enquêtes de satisfaction & de ressenti</h1>
+    <p>Scannez le code correspondant à votre profil — réponse anonyme, ≈ 2 minutes.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="pill pat">🩺 Patients</span>
+      <h2>Patients</h2>
+      <div class="who">À afficher en salle d'attente et à remettre après le rendez-vous.</div>
+      <div class="qr"><img src="qr-patient.png" alt="QR enquête patients"></div>
+      <div class="url">…/patients</div>
+    </div>
+    <div class="card">
+      <span class="pill pro">👩‍⚕️ Médecins</span>
+      <h2>Médecins</h2>
+      <div class="who">Professionnels de santé du centre — ressenti sur le parcours et l'organisation.</div>
+      <div class="qr"><img src="qr-medecin.png" alt="QR enquête médecins"></div>
+      <div class="url">…/medecins</div>
+    </div>
+    <div class="card">
+      <span class="pill ass">🗂️ Assistants</span>
+      <h2>Assistants / Secrétariat</h2>
+      <div class="who">Équipes d'accueil et d'assistance — ressenti sur les workflows.</div>
+      <div class="qr"><img src="qr-assistant.png" alt="QR enquête assistants"></div>
+      <div class="url">…/assistants</div>
+    </div>
+  </div>
+  <div class="foot">Les réponses alimentent le tableau de bord interne (NPS, satisfaction, temps d'attente, information, communication des résultats, accompagnement).<br>maison-abeille-enquetes.vercel.app</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Maison Abeille — Enquêtes satisfaction & ressenti workflows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F4EFE7;--paper:#FBF8F2;--ink:#1A1611;--ink2:#4A4234;--mut:#857B6A;--gold:#B0883E;--gold2:#8C6320;--line:#E2D9C8;--green:#2C6E54;--soft:rgba(176,136,62,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:radial-gradient(1000px 600px at 90% -10%,var(--soft),transparent 60%),var(--cream);line-height:1.55;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.01em;}
+.wrap{max-width:760px;margin:0 auto;padding:26px 20px 70px;}
+.head{text-align:center;margin-bottom:22px;}
+.head img{height:46px;}
+.head .k{font-size:.64rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);margin-top:8px;}
+.head h1{font-size:1.7rem;margin:6px 0 4px;}
+.head p{color:var(--ink2);font-size:.92rem;}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px;position:sticky;top:0;background:linear-gradient(var(--cream),var(--cream) 70%,transparent);padding:12px 0;z-index:5;}
+.tab{border:1px solid var(--line);background:var(--paper);color:var(--ink2);border-radius:999px;padding:10px 18px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;}
+.tab.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#fff;border-color:var(--gold2);}
+.panel{display:none;animation:f .3s ease;}
+.panel.on{display:block;}
+@keyframes f{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 20px 50px -38px rgba(60,44,16,.4);margin-bottom:16px;}
+.intro{font-size:.9rem;color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px;}
+.q{margin:20px 0;}
+.q .lbl{font-weight:600;font-size:.96rem;display:block;margin-bottom:4px;}
+.q .en{color:var(--mut);font-weight:400;font-size:.82rem;font-style:italic;}
+.q .kpi{font-size:.66rem;color:var(--gold2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:9px;}
+.opts.row{flex-direction:row;flex-wrap:wrap;}
+.opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:9px 13px;cursor:pointer;font-size:.88rem;transition:.15s;background:#fff;}
+.opt:hover{border-color:var(--gold);}
+.opt input{accent-color:var(--gold2);}
+.scale{display:flex;gap:5px;flex-wrap:wrap;}
+.scale label{flex:1;min-width:38px;text-align:center;border:1px solid var(--line);border-radius:9px;padding:9px 0;cursor:pointer;font-weight:600;font-size:.85rem;background:#fff;transition:.15s;}
+.scale input{display:none;}
+.scale input:checked+span{}
+.scale label:has(input:checked){background:linear-gradient(180deg,var(--gold),var(--gold2));color:#fff;border-color:var(--gold2);}
+.scale .ends{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mut);margin-top:4px;}
+.stars{display:flex;gap:6px;direction:rtl;justify-content:flex-end;}
+.stars input{display:none;}
+.stars label{font-size:2rem;color:#dcd3c2;cursor:pointer;transition:.15s;}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--gold);}
+textarea,input[type=text],input[type=email]{width:100%;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font:inherit;font-size:.9rem;color:var(--ink);outline:none;}
+textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--soft);}
+.btn{display:block;width:100%;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#fff;border:none;border-radius:12px;padding:15px;font-weight:600;font-size:.95rem;cursor:pointer;margin-top:8px;box-shadow:0 14px 30px -14px rgba(140,99,32,.6);}
+.btn:hover{filter:brightness(1.05);}
+.note{font-size:.72rem;color:var(--mut);text-align:center;margin-top:10px;}
+.kpibar{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+.kpibar span{font-size:.68rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ink2);}
+footer{text-align:center;font-size:.72rem;color:var(--mut);margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="/bee.png" alt="Maison Abeille" onerror="this.style.display='none'"/>
+    <div class="k">Maison Abeille · Paris 16ᵉ</div>
+    <h1>Enquête assistants / secrétariat</h1>
+    <p>Améliorer l'expérience patient et nos workflows — vos retours sont précieux.</p>
+  </div>
+
+  <div class="panel on" id="ass">
+    <div class="intro">Pour les <strong>assistants & le secrétariat</strong> — vous êtes en première ligne. Aidez‑nous à supprimer les blocages du quotidien. ≈ 4 min.</div>
+    <form class="card" action="https://formsubmit.co/docteurassouline@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Ressenti ASSISTANT/SECRÉTARIAT — Maison Abeille">
+      <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+      <input type="hidden" name="Type" value="Assistant / Secrétariat"><input type="hidden" name="Source" value="">
+
+      <div class="q"><span class="lbl">1. Charge de travail au quotidien</span>
+        <div class="opts row">
+          <label class="opt"><input type="radio" name="Charge" value="Gérable"> Gérable</label>
+          <label class="opt"><input type="radio" name="Charge" value="Intense par pics"> Intense par pics</label>
+          <label class="opt"><input type="radio" name="Charge" value="Souvent débordé"> Souvent débordé(e)</label>
+        </div></div>
+
+      <div class="q"><span class="lbl">2. Quels moments / tâches sont les plus difficiles ?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="Tâches difficiles" value="Gestion Doctolib/RDV"> Gestion Doctolib / RDV (annulations, confusions de motifs)</label>
+          <label class="opt"><input type="checkbox" name="Tâches difficiles" value="Messages (mails/WhatsApp)"> Volume de messages (mails / WhatsApp)</label>
+          <label class="opt"><input type="checkbox" name="Tâches difficiles" value="Encaissements/devis"> Encaissements / devis / mutuelles</label>
+          <label class="opt"><input type="checkbox" name="Tâches difficiles" value="Résultats à transmettre"> Transmission des résultats</label>
+          <label class="opt"><input type="checkbox" name="Tâches difficiles" value="Accueil pics"> Accueil aux heures de pointe</label>
+          <label class="opt"><input type="checkbox" name="Tâches difficiles" value="Coordination médecins"> Coordination avec les médecins</label>
+        </div></div>
+
+      <div class="q"><span class="lbl">3. Les consignes & la répartition des tâches sont‑elles claires ?</span>
+        <div class="opts row">
+          <label class="opt"><input type="radio" name="Clarté consignes" value="Oui"> Oui</label>
+          <label class="opt"><input type="radio" name="Clarté consignes" value="Parfois floues"> Parfois floues</label>
+          <label class="opt"><input type="radio" name="Clarté consignes" value="Souvent floues"> Souvent floues</label>
+        </div></div>
+
+      <div class="q"><span class="lbl">4. Les outils vous aident‑ils ou vous ralentissent‑ils ?</span>
+        <textarea name="Outils ressenti" rows="2" placeholder="Doctolib, WhatsApp, mails, CRM, téléphone…"></textarea></div>
+
+      <div class="q"><span class="lbl">5. Quelle est la question/demande patient la plus répétitive ? (→ candidate à un FAQ/bot)</span>
+        <textarea name="Demande répétitive" rows="2" placeholder="Votre réponse…"></textarea></div>
+
+      <div class="q"><span class="lbl">6. UNE chose qui vous ferait gagner du temps demain ?</span>
+        <textarea name="Gain de temps" rows="2" placeholder="Votre réponse…"></textarea></div>
+      <div class="q"><span class="lbl">7. Suggestions libres</span>
+        <textarea name="Suggestions" rows="2" placeholder="Idées, irritants, propositions…"></textarea></div>
+      <div class="q"><span class="lbl">Votre nom (facultatif)</span><input type="text" name="Nom (facultatif)" placeholder="Anonyme par défaut"></div>
+
+      <button class="btn" type="submit">Transmettre mon ressenti</button>
+      <div class="note">Recueil interne · améliorer nos workflows.</div>
+    </form>
+  </div>
+
+  <footer>Maison Abeille · Paris 16ᵉ — outil d'enquête interne. KPIs suivis : NPS, satisfaction, temps d'attente, information/rassurance, communication des résultats, accompagnement, acquisition en ligne.</footer>
+</div>
+<script>
+function showPanel(pid){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.p===pid));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===pid));
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{showPanel(t.dataset.p);window.scrollTo({top:0,behavior:'smooth'});});
+
+/* Lien dédié par public : ?type=patient | medecin | assistant → ouvre directement le bon formulaire et masque les onglets. */
+(function(){
+  var map={patient:'pat',patients:'pat',pat:'pat',
+           medecin:'pro',medecins:'pro',pro:'pro',professionnel:'pro',professionnels:'pro',
+           assistant:'ass',assistants:'ass',ass:'ass',secretariat:'ass'};
+  var t=(new URLSearchParams(location.search).get('type')||'').toLowerCase();
+  if(map[t]){ showPanel(map[t]); var tabs=document.querySelector('.tabs'); if(tabs) tabs.style.display='none'; }
+})();
+</script>
+<script src="/config.js"></script>
+<script>
+/* ====== Collecte centralisée (Google Sheet via Apps Script) ====== */
+window.SURVEY_ENDPOINT = window.SURVEY_ENDPOINT || ""; /* <-- coller ici l'URL /exec du Apps Script, puis tout part dans le Google Sheet */
+(function(){
+  var p=new URLSearchParams(location.search);
+  var src=p.get('src')||''; var loc=p.get('loc')||'';
+  document.querySelectorAll('input[name="Source"]').forEach(function(i){i.value=(src||'direct')+(loc?(' / '+loc):'');});
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      if(!window.SURVEY_ENDPOINT) return; /* sinon fallback e-mail FormSubmit */
+      e.preventDefault();
+      var data=new URLSearchParams(new FormData(f));
+      fetch(window.SURVEY_ENDPOINT,{method:'POST',mode:'no-cors',body:data}).catch(function(){});
+      f.innerHTML='<div style="text-align:center;padding:34px 12px;"><div style="font-size:2.2rem;">🙏</div><h3 style="margin:12px 0 6px;">Merci pour votre retour !</h3><p class="note">Vos réponses ont bien été enregistrées.</p></div>';
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.vercel
+node_modules/
+.DS_Store
+*.log
+
+# Hors build public (sensibles / setup) — gardés en local uniquement
+AppsScript-Code.gs
+SETUP_ENQUETES.md
